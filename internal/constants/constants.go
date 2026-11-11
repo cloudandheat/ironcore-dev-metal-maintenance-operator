@@ -125,6 +125,13 @@ const (
 	// anchor the GiveUpTimeout for this stage separately from ConditionServerResetPowerOffIssued's,
 	// so time spent in the power-off stage does not eat into the power-on stage's budget.
 	ConditionServerResetPowerOnIssued = "ServerResetPowerOnIssued"
+	// SecureBootConfig-specific condition types.
+	ConditionSBKeysCleared      = "KeysCleared"
+	ConditionSBKeysEnrolled     = "KeysEnrolled"
+	ConditionSBEnabled          = "SecureBootEnabled"
+	ConditionSBDrifted          = "SecureBootDrifted"
+	ConditionSBReadinessGates   = "ReadinessGatesSatisfied"
+	ConditionSBRebootIssued     = "SecureBootRebootIssued"
 )
 
 // Shared reason strings used across baseboard and system controllers.
@@ -162,4 +169,17 @@ const (
 	// ReasonServerResetGaveUp is set on ConditionServerResetIssued when the server did not recover
 	// within GiveUpTimeout and automatic retrying was given up on with exponential back-off.
 	ReasonServerResetGaveUp = "ServerResetGaveUp"
+
+	// SecureBootConfig-specific reasons.
+	ReasonSBKeysCleared         = "KeysCleared"
+	ReasonSBKeysEnrolled        = "KeysEnrolled"
+	ReasonSBEnabled             = "SecureBootEnabled"
+	ReasonSBDriftHardware       = "HardwareChange"
+	ReasonSBDriftSecret         = "KeySecretUpdated"
+	ReasonSBReadinessUnsatisfied = "ReadinessGatesUnsatisfied"
+	ReasonSBReadinessSatisfied   = "ReadinessGatesSatisfied"
+	ReasonSBRebootIssued        = "RebootIssued"
+	ReasonSBEnrollFailed        = "EnrollmentFailed"
+	ReasonSBClearFailed         = "ClearKeysFailed"
+	ReasonSBNotSupported        = "SecureBootNotSupported"
 )

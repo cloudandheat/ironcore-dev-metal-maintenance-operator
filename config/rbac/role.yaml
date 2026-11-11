@@ -228,6 +228,8 @@ rules:
   - biosversionsets
   - firmwareupdates
   - firmwareupdatesets
+  - securebootconfigs
+  - securebootconfigsets
   verbs:
   - create
   - delete
@@ -245,6 +247,8 @@ rules:
   - biosversionsets/finalizers
   - firmwareupdates/finalizers
   - firmwareupdatesets/finalizers
+  - securebootconfigs/finalizers
+  - securebootconfigsets/finalizers
   verbs:
   - update
 - apiGroups:
@@ -256,6 +260,8 @@ rules:
   - biosversionsets/status
   - firmwareupdates/status
   - firmwareupdatesets/status
+  - securebootconfigs/status
+  - securebootconfigsets/status
   verbs:
   - get
   - patch
