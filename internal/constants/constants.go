@@ -126,12 +126,13 @@ const (
 	// so time spent in the power-off stage does not eat into the power-on stage's budget.
 	ConditionServerResetPowerOnIssued = "ServerResetPowerOnIssued"
 	// SecureBootConfig-specific condition types.
-	ConditionSBKeysCleared      = "KeysCleared"
-	ConditionSBKeysEnrolled     = "KeysEnrolled"
-	ConditionSBEnabled          = "SecureBootEnabled"
-	ConditionSBDrifted          = "SecureBootDrifted"
-	ConditionSBReadinessGates   = "ReadinessGatesSatisfied"
-	ConditionSBRebootIssued     = "SecureBootRebootIssued"
+	ConditionSBKeysCleared    = "KeysCleared"
+	ConditionSBKeysEnrolled   = "KeysEnrolled"
+	ConditionSBEnabled        = "SecureBootEnabled"
+	ConditionSBDrifted        = "SecureBootDrifted"
+	ConditionSBReadinessGates = "ReadinessGatesSatisfied"
+	ConditionSBRebootIssued   = "SecureBootRebootIssued"
+	ConditionSBFactoryDefault = "FactoryDefaultRestored"
 )
 
 // Shared reason strings used across baseboard and system controllers.
@@ -171,15 +172,17 @@ const (
 	ReasonServerResetGaveUp = "ServerResetGaveUp"
 
 	// SecureBootConfig-specific reasons.
-	ReasonSBKeysCleared         = "KeysCleared"
-	ReasonSBKeysEnrolled        = "KeysEnrolled"
-	ReasonSBEnabled             = "SecureBootEnabled"
-	ReasonSBDriftHardware       = "HardwareChange"
-	ReasonSBDriftSecret         = "KeySecretUpdated"
+	ReasonSBKeysCleared          = "KeysCleared"
+	ReasonSBKeysEnrolled         = "KeysEnrolled"
+	ReasonSBEnabled              = "SecureBootEnabled"
+	ReasonSBDriftHardware        = "HardwareChange"
+	ReasonSBDriftSecret          = "KeySecretUpdated"
 	ReasonSBReadinessUnsatisfied = "ReadinessGatesUnsatisfied"
 	ReasonSBReadinessSatisfied   = "ReadinessGatesSatisfied"
-	ReasonSBRebootIssued        = "RebootIssued"
-	ReasonSBEnrollFailed        = "EnrollmentFailed"
-	ReasonSBClearFailed         = "ClearKeysFailed"
-	ReasonSBNotSupported        = "SecureBootNotSupported"
+	ReasonSBRebootIssued         = "RebootIssued"
+	ReasonSBEnrollFailed         = "EnrollmentFailed"
+	ReasonSBClearFailed          = "ClearKeysFailed"
+	ReasonSBFactoryReset         = "FactoryKeysRestored"
+	ReasonSBFactoryResetFailed   = "FactoryResetFailed"
+	ReasonSBNotSupported         = "SecureBootNotSupported"
 )

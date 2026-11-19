@@ -119,7 +119,12 @@ func (r *ServerWiringReconciler) reconcileExists(ctx context.Context, wiring *re
 	return ctrl.Result{}, r.updateStatus(ctx, wiring, ready, mismatches)
 }
 
-func (r *ServerWiringReconciler) validateServer(meta *discoveryv1alpha1.Metadata, metaFound bool, wiring *readinessv1alpha1.ServerWiring) (mismatches []readinessv1alpha1.InterfaceMismatch, ready bool) {
+func (r *ServerWiringReconciler) validateServer(_ *metalv1alpha1.Server, wiring *readinessv1alpha1.ServerWiring) (mismatches []readinessv1alpha1.InterfaceMismatch, ready bool) {
+	// STUB(discovery-migration): metal-operator removed Server.Status.NetworkInterfaces
+	// (commit dc57e064). MMO has no observed-NIC producer yet, so there is nothing to
+	// validate the expected wiring against. Until the NIC-inventory source is reintroduced
+	// in MMO, report every expected interface as unverifiable so readiness stays honest.
+	// Revert this whole function body once an observed-NIC source exists.
 	if len(wiring.Spec.Network.Interfaces) == 0 {
 		return nil, true
 	}
