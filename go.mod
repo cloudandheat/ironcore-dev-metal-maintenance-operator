@@ -122,4 +122,6 @@ require (
 	sigs.k8s.io/yaml v1.6.0 // indirect
 )
 
-replace github.com/ironcore-dev/metal-operator => ../metal-operator
+// metal-maintenance-operator depends on changes made to the metal-operator
+// thus, override its include to point to the repository instead
+replace github.com/ironcore-dev/metal-operator => github.com/cloudandheat/ironcore-dev-metal-operator secure-boot-rebase
